@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ISHKAL — Samsung uslubidagi zamonaviy va premium texnologiyalar internet-do‘koni.">
+  <title>ISHKAL — Premium Technology Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <!-- Preloader / Loading Animatsiyasi -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">ISHKAL</div>
+      <div class="preloader-bar">
+        <span class="preloader-progress"></span>
+      </div>
+      <p class="preloader-text">Kelajak texnologiyasi yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- Toast Bildirishnomalar -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="navbar">
+    <div class="container navbar-container">
+      <a href="#bosh-sahifa" class="logo" aria-label="ISHKAL Bosh sahifa">
+        <span class="logo-mark">ISHKAL</span>
+        <span class="logo-badge">STORE</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Asosiy menyu">
+        <ul class="nav-list">
+          <li><a href="#bosh-sahifa" class="nav-link active" data-nav="home">Bosh sahifa</a></li>
+          <li><a href="#mahsulotlar" class="nav-link" data-category-nav="Smartfonlar">Smartfonlar</a></li>
+          <li><a href="#mahsulotlar" class="nav-link" data-category-nav="Televizorlar">Televizorlar</a></li>
+          <li><a href="#mahsulotlar" class="nav-link" data-category-nav="Planshetlar">Planshetlar</a></li>
+          <li><a href="#mahsulotlar" class="nav-link" data-category-nav="Aksessuarlar">Aksessuarlar</a></li>
+          <li><a href="#aloqa" class="nav-link" data-nav="contact">Aloqa</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="search-toggle-btn" class="icon-btn" type="button" aria-label="Qidirish" title="Qidirish">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button id="profile-btn" class="icon-btn" type="button" aria-label="Profil" title="Profil">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+        <button id="cart-btn" class="icon-btn cart-trigger" type="button" aria-label="Savatcha" title="Savatcha">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+
+        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kengaytirilgan Qidiruv Paneli -->
+    <div id="search-bar-panel" class="search-panel" aria-hidden="true">
+      <div class="container search-panel-inner">
+        <div class="search-input-wrap">
+          <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="global-search-input"
+            class="search-input"
+            placeholder="Mahsulot qidiring (masalan: Galaxy S24, Buds, Smart TV, Sovutgich)..."
+            autocomplete="off"
+          >
+          <button id="clear-search-btn" class="clear-search-btn" type="button" aria-label="Tozalash">&times;</button>
+        </div>
+        <button id="close-search-btn" class="btn-text-close" type="button">Yopish</button>
+      </div>
+      <div id="search-suggestions" class="container search-suggestions"></div>
+    </div>
+  </header>
+
+  <!-- Bosh Sahifa (Hero Banner) -->
+  <main>
+    <section id="bosh-sahifa" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-up">
+          <span class="hero-eyebrow">Galaxy AI • Yangi avlod ekotizimi</span>
+          <h1 class="hero-title">Kelajak texnologiyasi — ISHKAL bilan!</h1>
+          <p class="hero-subtitle">
+            Eng so‘nggi Galaxy flagmanlari, aqlli televizorlar va uy texnikalari rasmiy kafolat, tezkor yetkazib berish va minimalistik mukammallikda.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-buy-btn" class="btn btn-light" type="button">Xarid qilish</button>
+            <button id="hero-details-btn" class="btn btn-outline-light" type="button">Batafsil</button>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong>100%</strong>
+              <span>Rasmiy kafolat</span>
+            </div>
+            <div class="highlight-item">
+              <strong>24 soat</strong>
+              <span>Tezkor yetkazish</span>
+            </div>
+            <div class="highlight-item">
+              <strong>0%</strong>
+              <span>Muddatli to‘lov</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-scale">
+          <div class="hero-glow"></div>
+          <div class="hero-device-card">
+            <img
+              src="https://images.unsplash.com/photo-1611407019488-0a354195b618?auto=format&fit=crop&w=1200&q=85"
+              alt="Samsung Galaxy Flagman Smartfoni"
+              class="hero-image"
+            >
+            <div class="hero-floating-tag">
+              <span class="tag-label">Flagman 2026</span>
+              <strong class="tag-name">Galaxy S24 Ultra</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mahsulotlar Bo‘limi -->
+    <section id="mahsulotlar" class="products-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Premium Katalog</span>
+            <h2 class="section-title">Siz uchun tanlangan texnologiyalar</h2>
+          </div>
+          <div class="catalog-search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="catalog-search-input"
+              placeholder="Katalogdan izlash..."
+              aria-label="Katalogdan izlash"
+            >
+          </div>
+        </div>
+
+        <!-- Kategoriya Filtrlari -->
+        <div class="category-filters" id="category-filters" role="tablist" aria-label="Mahsulot kategoriyalari">
+          <button class="filter-btn active" data-category="Barchasi" type="button">Barchasi (10)</button>
+          <button class="filter-btn" data-category="Smartfonlar" type="button">Smartfonlar</button>
+          <button class="filter-btn" data-category="Televizorlar" type="button">Televizorlar</button>
+          <button class="filter-btn" data-category="Planshetlar" type="button">Planshetlar</button>
+          <button class="filter-btn" data-category="Aksessuarlar" type="button">Aksessuarlar</button>
+          <button class="filter-btn" data-category="Maishiy texnika" type="button">Maishiy texnika</button>
+        </div>
+
+        <!-- Mahsulotlar Grid -->
+        <div id="products-grid" class="products-grid"></div>
+
+        <!-- Bo‘sh qidiruv natijasi -->
+        <div id="empty-products" class="empty-state hidden">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h3>Mos mahsulot topilmadi</h3>
+          <p>Qidiruv so‘zini o‘zgartiring yoki barcha kategoriyalarni ko‘ring.</p>
+          <button id="reset-filters-btn" class="btn btn-dark" type="button">Barchasini ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Biz Haqimizda Bo‘limi -->
+    <section id="biz-haqimizda" class="about-section">
+      <div class="container">
+        <div class="about-banner">
+          <div class="about-text">
+            <span class="section-eyebrow">Biz haqimizda</span>
+            <h2 class="section-title">Nega aynan ISHKAL?</h2>
+            <p>
+              ISHKAL — O‘zbekistondagi premium elektronika va aqlli texnologiyalar do‘koni. Biz faqat original, sertifikatlangan qurilmalarni qulay narxlarda va yuqori darajadagi mijozlar xizmati bilan taqdim etamiz.
+            </p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">01</div>
+              <h3>Original mahsulotlar</h3>
+              <p>Har bir qurilma rasmiy seriya raqami va 12 oylik servis kafolatiga ega.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">02</div>
+              <h3>Tezkor yetkazib berish</h3>
+              <p>Toshkent bo‘ylab 3 soatda, viloyatlarga esa 24 soat ichida xavfsiz yetkazish.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">03</div>
+              <h3>Qulay to‘lov usullari</h3>
+              <p>Naqd, Uzcard, Humo, Visa va 12 oygacha bo‘lib to‘lash imkoniyati.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aloqa Bo‘limi -->
+    <section id="aloqa" class="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow">Aloqa markazi</span>
+          <h2 class="section-title">Savollaringiz bormi? Biz bilan bog‘laning</h2>
+          <p class="contact-desc">
+            Mutaxassislarimiz sizga mos qurilma tanlashda, buyurtmani rasmiylashtirishda va kafolat xizmatlarida yordam berishga doim tayyor.
+          </p>
+          <div class="contact-cards">
+            <div class="contact-detail">
+              <span class="detail-label">Manzil</span>
+              <strong>Toshkent sh., Amir Temur shoh ko‘chasi, 108</strong>
+            </div>
+            <div class="contact-detail">
+              <span class="detail-label">Telefon</span>
+              <strong><a href="tel:+998712000101">+998 (71) 200-01-01</a></strong>
+            </div>
+            <div class="contact-detail">
+              <span class="detail-label">Elektron pochta</span>
+              <strong><a href="mailto:info@ishkal.uz">info@ishkal.uz</a></strong>
+            </div>
+            <div class="contact-detail">
+              <span class="detail-label">Ish vaqti</span>
+              <strong>Har kuni, 09:00 — 22:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <h3>Xabar yuborish</h3>
+          <div class="form-group">
+            <label for="contact-name">Ismingiz</label>
+            <input type="text" id="contact-name" placeholder="Ismingizni kiriting" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-phone">Telefon raqamingiz</label>
+            <input type="tel" id="contact-phone" placeholder="+998 90 123 45 67" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Xabaringiz</label>
+            <textarea id="contact-message" rows="4" placeholder="Qaysi mahsulot haqida ma'lumot kerak?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-full">Xabarni yuborish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#bosh-sahifa" class="logo footer-logo">
+            <span class="logo-mark">ISHKAL</span>
+            <span class="logo-badge">STORE</span>
+          </a>
+          <p class="footer-desc">
+            Kelajak texnologiyalarini bugun taqdim etuvchi minimalistik va ishonchli internet-do‘kon.
+          </p>
+          <div class="social-links" aria-label="Ijtimoiy tarmoqlar">
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram" title="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube" title="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Biz haqimizda</h4>
+          <ul>
+            <li><a href="#biz-haqimizda">Kompaniya haqida</a></li>
+            <li><a href="#biz-haqimizda">Rasmiy kafolat</a></li>
+            <li><a href="#biz-haqimizda">Yetkazib berish shartlari</a></li>
+            <li><a href="#aloqa">Do‘kon manzillari</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Mahsulotlar</h4>
+          <ul>
+            <li><a href="#mahsulotlar" data-footer-category="Smartfonlar">Smartfonlar</a></li>
+            <li><a href="#mahsulotlar" data-footer-category="Televizorlar">Televizorlar va Monitorlar</a></li>
+            <li><a href="#mahsulotlar" data-footer-category="Planshetlar">Planshetlar</a></li>
+            <li><a href="#mahsulotlar" data-footer-category="Aksessuarlar">Soat va Quloqchinlar</a></li>
+            <li><a href="#mahsulotlar" data-footer-category="Maishiy texnika">Maishiy texnika</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Aloqa</h4>
+          <ul>
+            <li><a href="tel:+998712000101">+998 (71) 200-01-01</a></li>
+            <li><a href="mailto:info@ishkal.uz">info@ishkal.uz</a></li>
+            <li><a href="#aloqa">Amir Temur ko‘chasi, 108</a></li>
+            <li><a href="#aloqa">Qo‘llab-quvvatlash 24/7</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ISHKAL — Premium Technology Store. Barcha huquqlar himoyalangan.</p>
+        <p class="footer-note">Samsung rasmiy dizayn falsafasidan ilhomlangan zamonaviy e-commerce loyihasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Savatcha (Slide-over Drawer) -->
+  <div id="cart-overlay" class="drawer-overlay hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Savatcha oynasi" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Savatcha</h3>
+        <span id="drawer-item-count" class="drawer-subtitle">0 ta mahsulot</span>
+      </div>
+      <button id="close-cart-btn" class="close-modal-btn" type="button" aria-label="Savatchani yopish">&times;</button>
+    </div>
+
+    <div id="cart-items-container" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-summary-row">
+        <span>Yetkazib berish:</span>
+        <span class="free-delivery">Bepul</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Umumiy summa:</span>
+        <strong id="cart-total-price">0 so‘m</strong>
+      </div>
+      <div class="drawer-actions">
+        <button id="checkout-open-btn" class="btn btn-dark btn-full" type="button">Xaridni rasmiylashtirish</button>
+        <button id="clear-cart-btn" class="btn btn-ghost btn-full" type="button">Savatchani tozalash</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mahsulot Batafsil Modal Oynasi -->
+  <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="modal-card product-modal-card">
+      <button id="close-product-modal" class="close-modal-btn modal-close-corner" type="button" aria-label="Yopish">&times;</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-image-wrap">
+          <span id="modal-product-category" class="modal-badge"></span>
+          <img id="modal-product-img" src="" alt="">
+        </div>
+        <div class="product-modal-info">
+          <span id="modal-product-series" class="modal-series"></span>
+          <h2 id="modal-product-title" class="modal-title"></h2>
+          <p id="modal-product-price" class="modal-price"></p>
+          <p id="modal-product-desc" class="modal-desc"></p>
+
+          <div class="modal-specs">
+            <h4>Asosiy xususiyatlar</h4>
+            <ul id="modal-product-specs"></ul>
+          </div>
+
+          <div class="modal-variants">
+            <span class="variant-label">Rangni tanlang:</span>
+            <div id="modal-colors" class="variant-chips"></div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="modal-add-to-cart" class="btn btn-dark" type="button">Savatga qo‘shish</button>
+            <button id="modal-buy-now" class="btn btn-outline-dark" type="button">Hoziroq xarid qilish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Xarid Qilish (Checkout) Modal Oynasi -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card checkout-modal-card">
+      <button id="close-checkout-modal" class="close-modal-btn modal-close-corner" type="button" aria-label="Yopish">&times;</button>
+      <h2 id="checkout-modal-title" class="modal-title">Xaridni rasmiylashtirish</h2>
+      <p class="checkout-subtitle">Buyurtma ma’lumotlarini kiriting. Operatorimiz 15 daqiqa ichida bog‘lanadi.</p>
+
+      <div id="checkout-summary-box" class="checkout-summary-box"></div>
+
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="order-fullname">To‘liq ism</label>
+            <input type="text" id="order-fullname" placeholder="Azizbek Karimov" required>
+          </div>
+          <div class="form-group">
+            <label for="order-phone">Telefon raqam</label>
+            <input type="tel" id="order-phone" placeholder="+998 90 123 45 67" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="order-address">Yetkazib berish manzili</label>
+          <input type="text" id="order-address" placeholder="Toshkent sh., Yunusobod tumani, 4-mavze" required>
+        </div>
+        <div class="form-group">
+          <label for="order-payment">To‘lov turi</label>
+          <select id="order-payment">
+            <option value="Karta orqali (Uzcard / Humo)">Karta orqali (Uzcard / Humo)</option>
+            <option value="Naqd pul (yetkazib berganda)">Naqd pul (yetkazib berganda)</option>
+            <option value="Muddatli to‘lov (0% / 12 oy)">Muddatli to‘lov (0% / 12 oy)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-dark btn-full">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profil Modal Oynasi -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card profile-modal-card">
+      <button id="close-profile-modal" class="close-modal-btn modal-close-corner" type="button" aria-label="Yopish">&times;</button>
+      <div class="profile-header">
+        <div class="profile-avatar">IK</div>
+        <div>
+          <h2 id="profile-modal-title">Mening profilim</h2>
+          <p class="profile-sub">ISHKAL Premium Club a’zosi</p>
+        </div>
+      </div>
+
+      <form id="profile-form" class="profile-form">
+        <div class="form-group">
+          <label for="profile-name">Ism va familiya</label>
+          <input type="text" id="profile-name" placeholder="Ismingizni kiriting">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profile-phone">Telefon</label>
+            <input type="tel" id="profile-phone" placeholder="+998 90 000 00 00">
+          </div>
+          <div class="form-group">
+            <label for="profile-email">Email</label>
+            <input type="email" id="profile-email" placeholder="user@ishkal.uz">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark btn-full">Ma’lumotlarni saqlash</button>
+      </form>
+
+      <div class="profile-orders">
+        <h4>Buyurtmalar tarixi</h4>
+        <div id="profile-orders-list" class="orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
